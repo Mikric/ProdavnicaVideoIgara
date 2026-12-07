@@ -13,6 +13,7 @@ namespace Domain
         public decimal Cena { get; set; }
         public Izdavac Izdavac { get; set; } = null!;
         public int IzdavacId { get; set; }
-        public List<VideoIgraZanr> VideoIgraZanrovi { get; set; } = [];
+        public List<VideoIgraZanr> VideoIgraZanrovi { get; set; }
+        public List<Zanr> Zanrovi { get; set; }
     }
 }

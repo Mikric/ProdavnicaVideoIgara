@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="15.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="VideoIgre\Commands\" />
+    <Folder Include="VideoIgre\Queries\" />
+    <Folder Include="Zanr\Commands\" />
+    <Folder Include="Zanr\Queries\" />
+  </ItemGroup>
+
+</Project>

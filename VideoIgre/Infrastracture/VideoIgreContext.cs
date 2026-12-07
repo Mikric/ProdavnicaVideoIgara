@@ -15,7 +15,7 @@ namespace Infrastructure
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(@"Data Source=(localdb)\mssqllocaldb;Initial Catalog=VideoIgre;Integrated Security=True;");
+            optionsBuilder.UseSqlServer(@"Data Source=(localdb)\mssqllocaldb;Initial Catalog=VideoIgre;Integrated Security=True;").LogTo(Console.WriteLine);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -29,23 +29,25 @@ namespace Infrastructure
                 .Property(v => v.Cena)
                 .HasPrecision(10, 2);
 
-            modelBuilder.Entity<VideoIgraZanr>()
-                .HasKey(vz => new { vz.VideoIgraId, vz.ZanrId });
+            modelBuilder.Entity<VideoIgra>()
+                .HasMany(vi => vi.Zanrovi)
+                .WithMany()
+                .UsingEntity<VideoIgraZanr>(mb =>
+                {
+                    mb.HasKey(vz => new { vz.VideoIgraId, vz.ZanrId });
+                    mb.HasOne(vz => vz.VideoIgra)
+                    .WithMany(v => v.VideoIgraZanrovi)
+                    .HasForeignKey(vz => vz.VideoIgraId);
 
-            modelBuilder.Entity<VideoIgraZanr>()
-                .HasOne(vz => vz.VideoIgra)
-                .WithMany(v => v.VideoIgraZanrovi)
-                .HasForeignKey(vz => vz.VideoIgraId);
-
-            modelBuilder.Entity<VideoIgraZanr>()
-                .HasOne(vz => vz.Zanr)
-                .WithMany(z => z.VideoIgraZanrovi)
-                .HasForeignKey(vz => vz.ZanrId);
+                    mb.HasOne(vz => vz.Zanr)
+                    .WithMany()
+                    .HasForeignKey(vz => vz.ZanrId);
+                });
 
             modelBuilder.Entity<Izdavac>().HasData(
-    new Izdavac { Id = 1, Naziv = "CD Projekt", Drzava = "Poljska" },
-    new Izdavac { Id = 2, Naziv = "Nintendo", Drzava = "Japan" },
-    new Izdavac { Id = 3, Naziv = "Valve", Drzava = "SAD" });
+                new Izdavac { Id = 1, Naziv = "CD Projekt Red", Drzava = "Poljska" },
+                new Izdavac { Id = 2, Naziv = "Nintendo", Drzava = "Japan" },
+                new Izdavac { Id = 3, Naziv = "Valve", Drzava = "SAD" });
 
             modelBuilder.Entity<Zanr>().HasData(
                 new Zanr { Id = 1, Naziv = "RPG" },

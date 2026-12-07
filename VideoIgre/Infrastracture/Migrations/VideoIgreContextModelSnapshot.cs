@@ -46,7 +46,7 @@ namespace Infrastructure.Migrations
                         {
                             Id = 1,
                             Drzava = "Poljska",
-                            Naziv = "CD Projekt"
+                            Naziv = "CD Projekt Red"
                         },
                         new
                         {
@@ -318,7 +318,7 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("Domain.Zanr", "Zanr")
-                        .WithMany("VideoIgraZanrovi")
+                        .WithMany()
                         .HasForeignKey("ZanrId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -334,11 +334,6 @@ namespace Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("Domain.VideoIgra", b =>
-                {
-                    b.Navigation("VideoIgraZanrovi");
-                });
-
-            modelBuilder.Entity("Domain.Zanr", b =>
                 {
                     b.Navigation("VideoIgraZanrovi");
                 });
