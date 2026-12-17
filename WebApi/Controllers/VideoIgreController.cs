@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
@@ -7,8 +8,15 @@ namespace WebApi.Controllers
     [ApiController]
     public class VideoIgreController : ControllerBase
     {
+        private readonly ISender sender;
+
+        public VideoIgreController(ISender sender)
+        {
+            this.sender = sender;
+        }
+
         [HttpGet]
-        public IActionResult getVideoIgre()
+        public async Task<IActionResult> getVideoIgre([FromQuery])
         {
             return NotFound();
         }
