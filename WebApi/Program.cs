@@ -1,4 +1,5 @@
 using Infrastructure;
+using Application.VideoIgre.Queries;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,10 +7,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<VideoIgreContext>();
 
-//builder.Services.AddMediatR(conf =>
-//{
-//    conf.RegisterServicesFromAssemblyContaining<>();
-//});
+builder.Services.AddMediatR(conf =>
+{
+    conf.RegisterServicesFromAssemblyContaining<SearchVideoIgraQuery>();
+});
 
 builder.Services.AddControllers();
 

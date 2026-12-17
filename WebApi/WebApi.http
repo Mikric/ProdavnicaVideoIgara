@@ -1,6 +1,9 @@
 @WebApi_HostAddress = http://localhost:5259
+### Sve igre
+GET {{WebApi_HostAddress}}/api/videoigre
 
-GET {{WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Pretraga po nazivu
+GET {{WebApi_HostAddress}}/api/videoigre?naziv=witcher
 
-###
+### Naziv + žanr
+GET {{WebApi_HostAddress}}/api/videoigre?zanr=rpg&naziv=cyber
