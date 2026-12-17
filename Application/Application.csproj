@@ -11,13 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="VideoIgre\Commands\" />
-    <Folder Include="VideoIgre\Commands\" />
-    <Folder Include="Zanr\Commands\" />
-    <Folder Include="Zanr\Queries\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Infrastracture\Infrastructure.csproj" />
   </ItemGroup>
 

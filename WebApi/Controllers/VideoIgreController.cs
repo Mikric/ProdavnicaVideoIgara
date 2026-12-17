@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Application.VideoIgre.Queries;
 
 namespace WebApi.Controllers
 {
@@ -8,17 +9,26 @@ namespace WebApi.Controllers
     [ApiController]
     public class VideoIgreController : ControllerBase
     {
-        private readonly ISender sender;
+        private readonly ISender _sender;
 
         public VideoIgreController(ISender sender)
         {
-            this.sender = sender;
+            this._sender = sender;
         }
 
         [HttpGet]
-        public async Task<IActionResult> getVideoIgre([FromQuery])
+        public async Task<IActionResult> Search([FromQuery] SearchVideoIgraQuery query)
         {
-            return NotFound();
+            return Ok(await _sender.Send(query));
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById([FromRoute] int id)
+        {
+            var igra = await _sender.Send(new GetVideoIgraByIdQuery {Id = id });
+            if(igra == null)
+                return NotFound();
+            return Ok(igra);
         }
     }
 }
