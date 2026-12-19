@@ -1,5 +1,8 @@
 using Infrastructure;
 using Application.VideoIgre.Queries;
+using Microsoft.AspNetCore.Identity;
+using FluentValidation;
+using WebApi.ErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +14,9 @@ builder.Services.AddMediatR(conf =>
 {
     conf.RegisterServicesFromAssemblyContaining<SearchVideoIgraQuery>();
 });
+
+builder.Services.AddValidatorsFromAssemblyContaining<SearchVideoIgraQuery>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddControllers();
 
@@ -26,6 +32,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 

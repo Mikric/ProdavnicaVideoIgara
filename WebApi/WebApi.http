@@ -7,3 +7,38 @@ GET {{WebApi_HostAddress}}/api/videoigre?naziv=witcher
 
 ### Naziv + žanr
 GET {{WebApi_HostAddress}}/api/videoigre?zanr=rpg&naziv=cyber
+
+### Detalji igre
+GET {{WebApi_HostAddress}}/api/videoigre/1
+
+### Igra koja ne postoji
+GET {{WebApi_HostAddress}}/api/videoigre/999
+
+### Ispravno kreiranje (ocekujem 201)
+POST {{WebApi_HostAddress}}/api/videoigre
+Content-Type: application/json
+
+{
+  "naziv": "Elden Ring",
+  "opis": "Akcioni RPG u otvorenom svetu.",
+  "godinaIzdavanja": 2022,
+  "cena": 59.99,
+  "izdavacId": 1,
+  "zanrovi": [
+    { "zanrId": 1, "primarni": true },
+    { "zanrId": 2, "primarni": false }
+  ]
+}
+
+### Nepostojeci izdavac (ocekujem 400 sa listom gresaka)
+POST {{WebApi_HostAddress}}/api/videoigre
+Content-Type: application/json
+
+{
+  "naziv": "Test",
+  "opis": "x",
+  "godinaIzdavanja": 2020,
+  "cena": 5,
+  "izdavacId": 999,
+  "zanrovi": [ { "zanrId": 1, "primarni": true } ]
+}
