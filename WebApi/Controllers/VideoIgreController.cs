@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Application.VideoIgre.Queries;
+using Application.VideoIgre.Commands;
 
 namespace WebApi.Controllers
 {
@@ -29,6 +30,13 @@ namespace WebApi.Controllers
             if(igra == null)
                 return NotFound();
             return Ok(igra);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CreateVideoIgraCommand command)
+        {
+            var id = await _sender.Send(command);
+            return CreatedAtAction(nameof(GetById), new {id}, null);
         }
     }
 }
