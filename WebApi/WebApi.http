@@ -1,4 +1,4 @@
-@WebApi_HostAddress = http://localhost:5259
+@WebApi_HostAddress = https://localhost:7288
 ### Sve igre
 GET {{WebApi_HostAddress}}/api/videoigre
 
@@ -42,3 +42,38 @@ Content-Type: application/json
   "izdavacId": 999,
   "zanrovi": [ { "zanrId": 1, "primarni": true } ]
 }
+
+###
+
+POST {{WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "Username": "admin",
+  "Password": "admin123"
+}
+
+###
+
+POST {{WebApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "Ime": "Pavle",
+  "Prezime": "Momcilovic",
+  "Email": "pavle@test.com",
+  "Username": "pavle",
+  "Password": "pavle123"
+}
+
+###
+
+POST {{WebApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "Username": "pavle",
+  "Password": "pavle123"
+}
+
+###
