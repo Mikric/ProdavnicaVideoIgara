@@ -15,5 +15,6 @@ namespace Domain
         public int IzdavacId { get; set; }
         public List<VideoIgraZanr> VideoIgraZanrovi { get; set; } = [];
         public List<Zanr> Zanrovi { get; set; } = [];
+        public byte[]? Embedding { get; set; }
     }
 }
