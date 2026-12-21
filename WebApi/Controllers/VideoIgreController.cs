@@ -40,5 +40,19 @@ namespace WebApi.Controllers
             var id = await _sender.Send(command);
             return CreatedAtAction(nameof(GetById), new {id}, null);
         }
+
+        [HttpGet("semanticka")]
+        public async Task<IActionResult> SemantickaPretraga([FromQuery] SemantickaPretragaVideoIgraQuery query)
+        {
+            return Ok(await _sender.Send(query));
+        }
+
+        [HttpPost("embeddings")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GenerisiEmbeddinge()
+        {
+            var broj = await _sender.Send(new GenerisiEmbeddingeCommand());
+            return Ok(new { generisano = broj });
+        }
     }
 }

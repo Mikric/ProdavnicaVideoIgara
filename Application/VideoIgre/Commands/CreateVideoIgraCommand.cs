@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Application.Exceptions;
+﻿using Application.Exceptions;
 using Domain;
 using FluentValidation;
 using Infrastructure;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
+using System;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+using System.Text;
 
 namespace Application.VideoIgre.Commands;
 
@@ -46,11 +48,13 @@ public class CreateVideoIgraCommandHandler : IRequestHandler<CreateVideoIgraComm
 {
     private readonly VideoIgreContext _context;
     private readonly IValidator<CreateVideoIgraCommand> _validator;
+    private readonly IEmbeddingGenerator<string, Embedding<float>> _generator;
 
-    public CreateVideoIgraCommandHandler(VideoIgreContext context, IValidator<CreateVideoIgraCommand> validator)
+    public CreateVideoIgraCommandHandler(VideoIgreContext context, IValidator<CreateVideoIgraCommand> validator, IEmbeddingGenerator<string, Embedding<float>> generator)
     {
         _context = context;
         _validator = validator;
+        _generator = generator;
     }
 
     public async Task<int> Handle(CreateVideoIgraCommand request, CancellationToken cancellationToken)
@@ -76,6 +80,9 @@ public class CreateVideoIgraCommandHandler : IRequestHandler<CreateVideoIgraComm
         if (brojPostojecih != zanrIds.Count)
             throw new ReferencaNePostojiException("Jedan ili vise zanrova ne postoji.");
 
+        var vektor = await _generator.GenerateVectorAsync(
+            $"search_document: {request.Naziv}. {request.Opis}", cancellationToken: cancellationToken);
+
         var igra = new VideoIgra
         {
             Naziv = request.Naziv,
@@ -85,7 +92,8 @@ public class CreateVideoIgraCommandHandler : IRequestHandler<CreateVideoIgraComm
             IzdavacId = request.IzdavacId,
             VideoIgraZanrovi = request.Zanrovi
                 .Select(z => new VideoIgraZanr { ZanrId = z.ZanrId, Primarni = z.Primarni })
-                .ToList()
+                .ToList(),
+            Embedding = EmbeddingHelper.ToBytes(vektor)
         };
 
         _context.VideoIgre.Add(igra);

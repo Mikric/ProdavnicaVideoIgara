@@ -4,13 +4,18 @@ using FluentValidation;
 using Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.AI;
 using Microsoft.IdentityModel.Tokens;
+using OllamaSharp;
 using System.Text;
 using WebApi.ErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
+    new OllamaApiClient(new Uri("http://localhost:11434"), "nomic-embed-text"));
 
 builder.Services.AddDbContext<VideoIgreContext>();
 
