@@ -16,6 +16,7 @@ GET {{WebApi_HostAddress}}/api/videoigre/999
 
 ### Ispravno kreiranje (ocekujem error)
 POST {{WebApi_HostAddress}}/api/videoigre
+Authorization: Bearer 
 Content-Type: application/json
 
 {
@@ -28,6 +29,15 @@ Content-Type: application/json
     { "zanrId": 1, "primarni": true },
     { "zanrId": 2, "primarni": false }
   ]
+}
+
+### Kreiranje zanra
+POST {{WebApi_HostAddress}}/api/zanr
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+  "naziv": "MMO RPG"
 }
 
 ### Nepostojeci izdavac (ocekujem 400 sa listom gresaka)
@@ -76,4 +86,15 @@ Content-Type: application/json
   "Password": "pavle123"
 }
 
+### Generisanje embeddinga (samo Admin)
+POST {{WebApi_HostAddress}}/api/videoigre/embeddings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiJ9.bD7o7uHY0Ccl7KyTMk7zFo6HYDBYoiBM-PE5g-IfGk4
+
 ###
+GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=igra u kojoj spasavas princezu
+
+### Reč iz opisa ili naziva
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=zelda
+
+### Opisni upit sa sinonimima
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=igra u kojoj spasavas princezu

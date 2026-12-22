@@ -47,6 +47,12 @@ namespace WebApi.Controllers
             return Ok(await _sender.Send(query));
         }
 
+        [HttpGet("pretraga")]
+        public async Task<IActionResult> Pretraga([FromQuery] PretragaVideoIgraQuery query)
+        {
+            return Ok(await _sender.Send(query));
+        }
+
         [HttpPost("embeddings")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GenerisiEmbeddinge()
