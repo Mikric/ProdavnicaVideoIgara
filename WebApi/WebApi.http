@@ -90,17 +90,32 @@ Content-Type: application/json
 POST {{WebApi_HostAddress}}/api/videoigre/embeddings
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiJ9.bD7o7uHY0Ccl7KyTMk7zFo6HYDBYoiBM-PE5g-IfGk4
 
-###
+### Semanticka / Vraca Zeldu i igre koje ne odgovaraju upitu
 GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=saving princess
 
-###
+### Semanticka / Vraca Animal Crossing pre nego Overcooked 2
 GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=game about food and friendship
 
-### Reč iz opisa ili naziva
+### Obicna / Vraca Zeldu
 GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=zelda
 
-###
+### Obicna / Vraca Overcooked
 GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=overcooked
 
-###
-GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=minecraft
+### Obicna 1 / Vraca Far Cry 4 i Sea of Thives
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=pirate
+
+### Obicna 2 / Vraca samo Ghost of Tsushima
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=samurai
+
+### Semanticka 1 / Vraca Far Cry 4 i Sea of Thives, ali sea of Thives rangira kao puno bolji
+GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=pirate
+
+### Semanticka 2 / Vraca i Sekiro: Shadows Die Twice
+GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=samurai
+
+### Obicna 3 / Ne postoji igra sa kartama u bazi
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=poker
+
+### Semanticka 3 / Lazno pozitivno
+GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=card game about poker
