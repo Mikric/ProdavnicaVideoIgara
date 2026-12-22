@@ -14,14 +14,14 @@ GET {{WebApi_HostAddress}}/api/videoigre/1
 ### Igra koja ne postoji
 GET {{WebApi_HostAddress}}/api/videoigre/999
 
-### Ispravno kreiranje (ocekujem 201)
+### Ispravno kreiranje (ocekujem error)
 POST {{WebApi_HostAddress}}/api/videoigre
 Content-Type: application/json
 
 {
   "naziv": "Elden Ring",
   "opis": "Akcioni RPG u otvorenom svetu.",
-  "godinaIzdavanja": 2022,
+  "godinaIzdavanja": 2023,
   "cena": 59.99,
   "izdavacId": 1,
   "zanrovi": [
