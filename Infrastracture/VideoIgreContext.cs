@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Text;
 
 namespace Infrastructure
 {
-    public class VideoIgreContext : DbContext
+    public class VideoIgreContext : IdentityDbContext<Korisnik>
     {
         public DbSet<Izdavac> Izdavaci { get; set; }
         public DbSet<VideoIgra> VideoIgre { get; set; }
@@ -20,6 +21,8 @@ namespace Infrastructure
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<VideoIgra>()
                 .HasOne(v => v.Izdavac)
                 .WithMany(i => i.VideoIgre)
