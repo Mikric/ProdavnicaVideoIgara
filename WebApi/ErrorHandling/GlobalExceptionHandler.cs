@@ -37,6 +37,26 @@ namespace WebApi.ErrorHandling
                 return true;
             }
 
+            if (exception is AuthException authEx)
+            {
+                await Results.Problem(
+                    title: "Greska pri autentikaciji",
+                    detail: authEx.Message,
+                    statusCode: StatusCodes.Status401Unauthorized
+                ).ExecuteAsync(httpContext);
+                return true;
+            }
+
+            if (exception is ZanrVecPostojiException zanrEx)
+            {
+                await Results.Problem(
+                    title: "Zanr vec postoji",
+                    detail: zanrEx.Message,
+                    statusCode: StatusCodes.Status400BadRequest
+                ).ExecuteAsync(httpContext);
+                return true;
+            }
+
             return false;
         }
     }
