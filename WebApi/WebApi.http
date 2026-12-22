@@ -93,8 +93,14 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 ###
 GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=saving princess
 
+###
+GET {{WebApi_HostAddress}}/api/videoigre/semanticka?q=game about food and friendship
+
 ### Reč iz opisa ili naziva
 GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=zelda
 
-### Opisni upit sa sinonimima
-GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=game in which you save a princess
+###
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=overcooked
+
+###
+GET {{WebApi_HostAddress}}/api/videoigre/pretraga?q=minecraft
